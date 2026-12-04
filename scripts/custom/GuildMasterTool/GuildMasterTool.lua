@@ -48,7 +48,7 @@ function GUILD_MASTER_TOOL.itemOnSelect( item, event, player, id, option, code )
 	
 	if option == 3 then
 	
-		item:GossipMenuAddItem(4, "Summon ALL Guild Members", 31, 0)
+		item:GossipMenuAddItem(4, "Guild Assemble", 31, 0)
 		item:GossipMenuAddItem(4, "Summon a Guild Member", 32, 1, "")
 		item:GossipMenuAddItem(4, "Promote New Guildmaster", 33, 1, "")
 		item:GossipMenuAddItem(4, "Disband Guild", 34, 1, "")
@@ -88,16 +88,21 @@ function GUILD_MASTER_TOOL.itemOnSelect( item, event, player, id, option, code )
 	if option == 31 then
 	
 		local playerGuildId = player:GetGuildId()
+		local guildMasterName = player:GetName()
 		
 		for _, v in ipairs(GetPlayersInWorld()) do
 		
-			if v:GetGuildId() == playerGuildId then
-		
-				v:Teleport(player:GetMapId(), player:GetX()+math.random(-3,3), player:GetY()+math.random(-3,3), player:GetZ(), 0)	
+			if v:GetGuildId() == playerGuildId and v:GetName() ~= guildMasterName then
+
+				local x, y, z, o = player:GetX() + math.random(-3,3), player:GetY() + math.random(-3,3), player:GetZ(), player:GetO()
+				player:SpawnGameObject(176296, x, y, z, o, 15000)
+				v:Teleport(player:GetMapId(), x, y, z, o)	
 				v:SendBroadcastMessage("You have been summoned by your Guild Master!")
 			end
-			player:SendBroadcastMessage("All guild members have been summoned.")
+
 		end
+		player:SendBroadcastMessage("All guild members have been summoned.")
+		player:PlayerSendChatMessage(1, 0, ""..player:GetGuildName().." Assemble!")
 	end
 	
 	if option == 32 then
