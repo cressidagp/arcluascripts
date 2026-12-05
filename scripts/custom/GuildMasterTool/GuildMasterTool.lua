@@ -18,6 +18,21 @@
 ]]
 local ITEM_ID = 58001
 
+local gameObjectPortal = {
+
+	176296, -- Stormwind
+	176499, -- Orgrimmar
+	176497, -- Ironforge
+	176498, -- Darnassus
+	176501, -- Undercity
+	176500, -- Thunder bluff
+	176497, -- Ironforge
+	176499, -- Orgrimmar
+	1,		-- Goblin (not used by client)
+	182352, -- Silvermoon
+	182351  -- Exodar
+}
+
 GUILD_MASTER_TOOL = {}
 
 function GUILD_MASTER_TOOL.itemOnHello( item, event, player )
@@ -95,7 +110,8 @@ function GUILD_MASTER_TOOL.itemOnSelect( item, event, player, id, option, code )
 			if v:GetGuildId() == playerGuildId and v:GetName() ~= guildMasterName then
 
 				local x, y, z, o = player:GetX() + math.random(-3,3), player:GetY() + math.random(-3,3), player:GetZ(), player:GetO()
-				player:SpawnGameObject(176296, x, y, z, o, 15000)
+				local r = v:GetPlayerRace()
+				player:SpawnGameObject(gameObjectPortal[r], x, y, z, o, 18000)
 				v:Teleport(player:GetMapId(), x, y, z, o)	
 				v:SendBroadcastMessage("You have been summoned by your Guild Master!")
 			end
