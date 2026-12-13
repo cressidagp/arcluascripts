@@ -1,59 +1,62 @@
 -- global
 
-bit_and
-bit_not
-bit_or
-bit_xor
-bit_shiftleft
-bit_shiftright
-CharDBQuery
-CharDBQueryTable
-GetArcemuRevision
-GetDBCSpellVar
-GetGameTime
-GetGuildByLeaderGuid
-GetGuildByName
-GetInstanceCreature
-GetInstancePlayerCount
-GetLUAEngine
-GetLuaEngineVersion
-GetPlatform
-GetPlayer
-GetPlayersInInstance
-GetPlayersInMap
-GetPlayersInWorld
-GetPlayersInZone
-GetTaxiPath
-HasTimedEvent
-HasTimedEventInTable
-HasTimedEventWithName
-HasTimedEvents
-logcol
-NumberToGUID
-PerformIngameSpawn
-Rehash
-RegisterDummySpell
-RegisterGameObjectEvent
-RegisterGOGossipEvent
-RegisterInstanceEvent
-RegisterItemGossipEvent
-RegisterQuestEvent
-RegisterServerHook
-RegisterTimedEvent
-RegisterUnitEvent
-RegisterUnitGossipEvent
-ReloadLuaEngine
-ReloadTable
-RemoveTimedEvent
-RemoveTimedEvents
-RemoveTimedEventsInTable
-RemoveTimedEventsWithName
-SendMail
-SendPacketToChannel
-SendPacketToInstance
-SendPacketToWorld
-SendPacketToZone
-SendWorldMessage
-SetDBCSpellVar
-WorldDBQuery
-WorldDBQueryTable
+bit_and( uint32_left )
+bit_not( uint32_left )
+bit_or( uint32_left )
+bit_xor( uint32_left )
+bit_shiftleft( uint32_left )
+bit_shiftright( uint32_left )
+CharDBQuery()
+CharDBQueryTable()
+GetArcemuRevision()
+GetDBCSpellVar( entry, var, subindex )
+GetGameTime()
+GetGuildByLeaderGuid( guid )
+GetGuildByName( name )
+GetInstanceCreature ( mapId, instanceId, ? )
+GetInstanceIdsByMap( mapId ) -- not working
+GetInstancePlayerCount( mapId, instanceId )
+GetLUAEngine()
+GetLuaEngine()
+GetLuaEngineVersion()
+GetPlatform()
+GetPlayer( name )
+GetPlayersInInstance( mapId, instanceId )
+GetPlayersInMap( mapId )
+GetPlayersInWorld()
+GetPlayersInZone( zoneId )
+GetTaxiPath( path )
+HasTimedEvent( ? )
+HasTimedEventInTable( ? )
+HasTimedEventWithName( name )
+HasTimedEvents()
+logcol() -- not working
+NumberToGUID( number )
+PerformIngameSpawn( spawnType, entry, mapId, x, y, z, o, factionOrScale, duration, itemSlot1, itemSlot2, itemSlot3, save )
+Rehash()
+RegisterDummySpell( spellId, functionName )
+RegisterGameObjectEvent( goId, eventId, functionName )
+RegisterGOGossipEvent( goId, eventId, functionName )
+RegisterInstanceEvent( mapId, eventId, functionName )
+RegisterItemGossipEvent( itemId, eventId, functionName )
+RegisterQuestEvent( questId, eventId, functionName )
+RegisterServerHook( eventId, functionName )
+RegisterTimedEvent( "name", delay, repeats )
+RegisterUnitEvent( unitId, eventId, functionName )
+RegisterUnitGossipEvent( unitId, eventId, functionName )
+ReloadLuaEngine() -- not working
+ReloadTable( name )
+RemoveTimedEvent( ? )
+RemoveTimedEvents()
+RemoveTimedEventsInTable( table )
+RemoveTimedEventsWithName( name )
+SendMail( type, senderGuid, recipientGuid, subject, body, money, ?, itemGuid, stationery, deliverDelay )
+SendPacketToChannel( packet, name, team )
+SendPacketToInstance( packet, instanceId )
+SendPacketToWorld( packet )
+SendPacketToZone( packet, zoneId )
+SendPvPCaptureMessage( zoneId, message ) -- not working
+SendWorldMessage( message, type )
+SetDBCSpellVar( entry, var )
+WorldDBQuery( string, ?, ? )
+WorldDBQueryTable( string )
